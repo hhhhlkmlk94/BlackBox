@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">默认图标</string>
+    <string name="daemon_channel_name">BlackBox 守护服务</string>
+    <string name="daemon_channel_desc">保持 BlackBox 核心服务后台运行</string>
+    <string name="daemon_notif_title">BlackBox 核心服务</string>
+    <string name="daemon_notif_text">核心服务正在运行</string>
+    <string name="vpn_channel_name">BlackBox VPN 服务</string>
+    <string name="vpn_channel_desc">用于 BlackBox 网络访问的 VPN 服务</string>
+    <string name="vpn_notif_title">BlackBox VPN 已启用</string>
+    <string name="vpn_notif_text">正在管理沙盒应用的网络访问</string>
+    <string name="install_error_self_clone">无法在 BlackBox 内克隆 BlackBox 本身，出于安全原因禁止无限递归。</string>
+    <string name="install_error_xp_wrong_place">请在 Xposed 模块管理界面安装 XP 模块</string>
+    <string name="install_error_not_xp_module">非 Xposed 模块</string>
+    <string name="install_error_parse_archive">解析安装包信息失败，请检查 APK 文件是否正常。</string>
+    <string name="install_error_unsupported_32">当前环境不支持 32 位应用</string>
+    <string name="install_error_unsupported_64">当前环境不支持 64 位应用</string>
+    <string name="install_error_parse_apk">解析 APK 失败。</string>
+    <string name="install_error_install_apk">安装 APK 失败。</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="black_box_service_name" translatable="false">:black</string>
+    <string name="app_icon">default icon</string>
+    <string name="daemon_channel_name">BlackBox Daemon Service</string>
+    <string name="daemon_channel_desc">Keeps BlackBox core services running</string>
+    <string name="daemon_notif_title">BlackBox Core</string>
+    <string name="daemon_notif_text">Core services are running</string>
+    <string name="vpn_channel_name">BlackBox VPN Service</string>
+    <string name="vpn_channel_desc">VPN service for BlackBox network access</string>
+    <string name="vpn_notif_title">BlackBox VPN Active</string>
+    <string name="vpn_notif_text">Managing network access for sandboxed apps</string>
+    <string name="install_error_self_clone">Cannot clone BlackBox app from within BlackBox. This would create infinite recursion and is not allowed for security reasons.</string>
+    <string name="install_error_xp_wrong_place">Please install the XP module in XP module management</string>
+    <string name="install_error_not_xp_module">not a XP module</string>
+    <string name="install_error_parse_archive">getPackageArchiveInfo error. Please check whether APK is normal.</string>
+    <string name="install_error_unsupported_32">The box does not support 32-bit Application</string>
+    <string name="install_error_unsupported_64">The box does not support 64-bit Application</string>
+    <string name="install_error_parse_apk">parser apk error.</string>
+    <string name="install_error_install_apk">install apk error.</string>
+</resources>

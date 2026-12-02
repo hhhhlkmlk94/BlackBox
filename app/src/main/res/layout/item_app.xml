@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
+    
+    <com.google.android.material.card.MaterialCardView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginBottom="8dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/border_color"
+            app:cardBackgroundColor="@color/card_background_light">
+        
+        <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center">
+
+            <ImageView
+                    android:id="@+id/icon"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:scaleType="fitCenter" />
+
+            <!-- XP Module Badge -->
+            <com.othershe.cornerlabelview.CornerLabelView
+                    android:id="@+id/cornerLabel"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="top|start"
+                    android:visibility="gone"
+                    app:bg_color="@color/gradient_start"
+                    app:position="left_top"
+                    app:side_length="24dp"
+                    app:text="XP"
+                    app:text_color="@color/white"
+                    app:text_size="9sp" />
+            
+            <!-- System App Badge -->
+            <com.othershe.cornerlabelview.CornerLabelView
+                    android:id="@+id/systemLabel"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="top|end"
+                    android:visibility="gone"
+                    app:bg_color="@color/warning"
+                    app:position="right_top"
+                    app:side_length="24dp"
+                    app:text="SYS"
+                    app:text_color="@color/white"
+                    app:text_size="9sp" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:textColor="@color/primary_text"
+            android:textSize="12sp"
+            tools:text="App Name" />
+</LinearLayout>
