@@ -27,6 +27,12 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Accept Android SDK licenses and install NDK
+        run: |
+          SDKMANAGER=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "ndk;29.0.13846066"
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
