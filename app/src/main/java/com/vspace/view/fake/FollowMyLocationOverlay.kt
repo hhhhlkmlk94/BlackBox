@@ -5,12 +5,10 @@ import android.os.Build
 import android.os.Bundle
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.OnBackPressedCallback
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.preference.PreferenceManager
 import top.niunaijun.blackbox.entity.location.BLocation
-import top.niunaijun.blackbox.utils.compat.BuildCompat
 import com.vspace.databinding.ActivityOsmdroidBinding
 import com.vspace.util.ToastEx.toast
 import com.vspace.util.ViewBindingEx.inflate
@@ -26,7 +24,6 @@ class FollowMyLocationOverlay : AppCompatActivity() {
     private val binding: ActivityOsmdroidBinding by inflate()
     lateinit var startPoint: GeoPoint
 
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // handle permissions first, before map is created. not depicted here
@@ -44,9 +41,10 @@ class FollowMyLocationOverlay : AppCompatActivity() {
         // inflate and create the map
         setContentView(binding.root)
 
-        val location: BLocation? = if (BuildCompat.isS()) {
+        val location: BLocation? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getParcelableExtra("location", BLocation::class.java)
         } else {
+            @Suppress("DEPRECATION")
             intent.getParcelableExtra("location")
         }
 

@@ -3,6 +3,7 @@ package com.vspace.data
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import android.webkit.URLUtil
 import androidx.core.content.edit
@@ -13,7 +14,6 @@ import top.niunaijun.blackbox.core.GmsCore
 import top.niunaijun.blackbox.entity.pm.InstallResult
 import top.niunaijun.blackbox.utils.AbiUtils
 import top.niunaijun.blackbox.utils.Slog
-import top.niunaijun.blackbox.utils.compat.BuildCompat
 import com.vspace.R
 import com.vspace.app.AppManager
 import com.vspace.bean.AppInfo
@@ -28,9 +28,10 @@ class AppsRepository {
     fun previewInstallList() {
         synchronized(mInstalledList) {
             val installedList = mutableListOf<AppInfo>()
-            val installedApplications: List<ApplicationInfo> = if (BuildCompat.isS()) {
+            val installedApplications: List<ApplicationInfo> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 getPackageManager().getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0))
             } else {
+                @Suppress("DEPRECATION")
                 getPackageManager().getInstalledApplications(0)
             }
 
